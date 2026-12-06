@@ -41,7 +41,7 @@ jobs:
 
             - name: Run tests with coverage
               id: tests
-              run: npm run test:coverage
+              run: npm run test:coverage -- --reporter=default --reporter=junit --outputFile.junit=vitest-report.xml
 
             - name: Build frontend
               id: build
@@ -54,6 +54,15 @@ jobs:
                 name: frontend-coverage-report
                 path: frontend/coverage/
                 if-no-files-found: warn
+                retention-days: 7
+
+            - name: Upload frontend test results
+              if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+              uses: actions/upload-artifact@v7
+              with:
+                name: frontend-test-results
+                path: frontend/vitest-report.xml
+                if-no-files-found: ignore
                 retention-days: 7
 
             - name: Upload frontend build artifact
