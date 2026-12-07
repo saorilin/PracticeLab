@@ -5,7 +5,7 @@ export interface MusicalInterval {
 }
 
 export const intervals: MusicalInterval[] = [
-  { semitones: 1, shortName: "m2", name: "Minor second" },
+  { semitones:  1, shortName: "m2", name: "Minor second" },
   { semitones: 2, shortName: "M2", name: "Major second" },
   { semitones: 3, shortName: "m3", name: "Minor third" },
   { semitones: 4, shortName: "M3", name: "Major third" },
