@@ -15,3 +15,7 @@ export const categoryDescriptions: Record<ExerciseCategory, string> = {
   synchronization: "Precise coordination between fretting and picking hands.",
   control: "Muting, dynamics, relaxation, tone, and note duration.",
 };
+
+export function fiSame(a: number, b: number): boolean {
+  return a == b;
+}
