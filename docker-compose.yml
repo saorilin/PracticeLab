@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
 
     environment:
-      DATABASE_URL: sqlite:////app/data/practicelab.db
+      DATABASE_URL: sqlite:////nonexistent/practicelab.db
       CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:${FRONTEND_PORT:-8080}}"
 
     volumes:
