@@ -37,7 +37,7 @@ def health_check() -> HealthResponse:
     return HealthResponse(status="ok", service="practicelab-api")
 
 
-@router.get("/exercises", response_model=ExerciseList, tags=["exercises"])
+@router.get("/drills", response_model=ExerciseList, tags=["exercises"])
 def read_exercises(
     session: SessionDependency,
     category: ExerciseCategory | None = None,
@@ -53,7 +53,7 @@ def read_exercises(
     return ExerciseList(items=items, total=total)
 
 
-@router.get("/exercises/{exercise_id}", response_model=ExerciseRead, tags=["exercises"])
+@router.get("/drills/{exercise_id}", response_model=ExerciseRead, tags=["exercises"])
 def read_exercise(exercise_id: str, session: SessionDependency) -> ExerciseRead:
     exercise = get_exercise(session, exercise_id)
     if exercise is None:
@@ -62,7 +62,7 @@ def read_exercise(exercise_id: str, session: SessionDependency) -> ExerciseRead:
 
 
 @router.post(
-    "/exercises",
+    "/drills",
     response_model=ExerciseRead,
     status_code=status.HTTP_201_CREATED,
     tags=["exercises"],
@@ -78,7 +78,7 @@ def _get_exercise_or_404(exercise_id: str, session: Session) -> Exercise:
     return exercise
 
 
-@router.put("/exercises/{exercise_id}", response_model=ExerciseRead, tags=["exercises"])
+@router.put("/drills/{exercise_id}", response_model=ExerciseRead, tags=["exercises"])
 def replace_exercise(
     exercise_id: str, payload: ExerciseUpdate, session: SessionDependency
 ) -> ExerciseRead:
@@ -87,7 +87,7 @@ def replace_exercise(
 
 
 @router.put(
-    "/exercises/{exercise_id}/progress",
+    "/drills/{exercise_id}/progress",
     response_model=ExerciseRead,
     tags=["exercises"],
 )
@@ -101,7 +101,7 @@ def update_progress(
 # Logging practice is not editing the exercise: any existing exercise (preset or custom)
 # accepts sessions, so only existence is checked.
 @router.post(
-    "/exercises/{exercise_id}/sessions",
+    "/drills/{exercise_id}/sessions",
     response_model=PracticeSessionRead,
     status_code=status.HTTP_201_CREATED,
     tags=["practice sessions"],
@@ -114,7 +114,7 @@ def log_practice_session(
 
 
 @router.get(
-    "/exercises/{exercise_id}/sessions",
+    "/drills/{exercise_id}/sessions",
     response_model=PracticeSessionList,
     tags=["practice sessions"],
 )
@@ -125,7 +125,7 @@ def read_practice_sessions(exercise_id: str, session: SessionDependency) -> Prac
 
 
 @router.delete(
-    "/exercises/{exercise_id}",
+    "/drills/{exercise_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["exercises"],
 )

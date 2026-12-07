@@ -24,14 +24,14 @@ def db_session() -> Iterator[Session]:
 
 
 def _preset(client: TestClient) -> dict[str, Any]:
-    items = client.get("/api/v1/exercises").json()["items"]
+    items = client.get("/api/v1/drills").json()["items"]
     preset: dict[str, Any] = next(item for item in items if not item["is_custom"])
     return preset
 
 
 def _custom(client: TestClient, name: str = "Practice log custom") -> dict[str, Any]:
     response = client.post(
-        "/api/v1/exercises",
+        "/api/v1/drills",
         json={"name": name, "primary_category": "rhythm", "summary": "A custom exercise."},
     )
     assert response.status_code == 201, response.text
@@ -40,7 +40,7 @@ def _custom(client: TestClient, name: str = "Practice log custom") -> dict[str, 
 
 
 def _log(client: TestClient, exercise_id: str, **body: Any) -> dict[str, Any]:
-    response = client.post(f"/api/v1/exercises/{exercise_id}/sessions", json=body)
+    response = client.post(f"/api/v1/drills/{exercise_id}/sessions", json=body)
     assert response.status_code == 201, response.text
     created: dict[str, Any] = response.json()
     return created
@@ -108,7 +108,7 @@ def test_lists_only_own_sessions_newest_first(client: TestClient) -> None:
             )
         session.commit()
 
-    response = client.get(f"/api/v1/exercises/{preset['id']}/sessions")
+    response = client.get(f"/api/v1/drills/{preset['id']}/sessions")
 
     assert response.status_code == 200
     body = response.json()
@@ -121,15 +121,15 @@ def test_lists_only_own_sessions_newest_first(client: TestClient) -> None:
 def test_empty_list_for_exercise_without_sessions(client: TestClient) -> None:
     custom = _custom(client)
 
-    response = client.get(f"/api/v1/exercises/{custom['id']}/sessions")
+    response = client.get(f"/api/v1/drills/{custom['id']}/sessions")
 
     assert response.status_code == 200
     assert response.json() == {"items": [], "total": 0}
 
 
 def test_missing_exercise_returns_404(client: TestClient) -> None:
-    post = client.post("/api/v1/exercises/does-not-exist/sessions", json={"duration_minutes": 5})
-    get = client.get("/api/v1/exercises/does-not-exist/sessions")
+    post = client.post("/api/v1/drills/does-not-exist/sessions", json={"duration_minutes": 5})
+    get = client.get("/api/v1/drills/does-not-exist/sessions")
 
     assert post.status_code == 404
     assert post.json()["detail"] == "Exercise not found"
@@ -139,7 +139,7 @@ def test_missing_exercise_returns_404(client: TestClient) -> None:
 
 def test_rejects_invalid_values(client: TestClient) -> None:
     preset = _preset(client)
-    url = f"/api/v1/exercises/{preset['id']}/sessions"
+    url = f"/api/v1/drills/{preset['id']}/sessions"
     invalid_bodies: list[dict[str, Any]] = [
         {},
         {"duration_minutes": 0},
@@ -166,7 +166,7 @@ def test_deleting_exercise_deletes_its_sessions(client: TestClient) -> None:
     _log(client, keep["id"], duration_minutes=7)
     assert _session_rows(custom["id"]) == 2
 
-    assert client.delete(f"/api/v1/exercises/{custom['id']}").status_code == 204
+    assert client.delete(f"/api/v1/drills/{custom['id']}").status_code == 204
 
     assert _session_rows(custom["id"]) == 0
     assert _session_rows(keep["id"]) == 1
