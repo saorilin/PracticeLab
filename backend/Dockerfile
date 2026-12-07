@@ -16,7 +16,7 @@ COPY pyproject.toml ./
 COPY app ./app
 RUN python -m pip install --no-cache-dir --no-deps .
 
-RUN mkdir -p /app/data \
+RUNN mkdir -p /app/data \
     && chown app:app /app/data
 
 USER app
