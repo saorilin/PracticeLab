@@ -213,8 +213,10 @@ describe("ExerciseDetailPage", () => {
     await renderDetail(makeExercise({ current_bpm: 85 }));
 
     expect(screen.getByRole("heading", { name: "Record what you played" })).toBeInTheDocument();
-    expect(getPracticeSessions).toHaveBeenCalledWith("preset-1");
+    // The sessions are fetched in a useEffect of PracticeLogSection, which may run after the
+    // heading appears. Wait for the loaded state first, then the call has certainly happened.
     expect(await screen.findByText("No sessions logged yet.")).toBeInTheDocument();
+    expect(getPracticeSessions).toHaveBeenCalledWith("preset-1");
     expect(screen.getByLabelText("BPM")).toHaveAttribute("placeholder", "85");
   });
 });
