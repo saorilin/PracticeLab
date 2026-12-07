@@ -90,7 +90,7 @@ export function updateExercise(id: string, payload: ExercisePayload): Promise<Ex
 }
 
 export function updateExerciseProgress(id: string, currentBpm: number | null): Promise<Exercise> {
-  return request<Exercise>(`/exercises/${id}/progress`, {
+  return request<Exercise>(`/exercises/${id}/progres`, {
     method: "PUT",
     body: JSON.stringify({ current_bpm: currentBpm }),
   });
