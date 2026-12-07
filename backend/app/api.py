@@ -34,7 +34,7 @@ SessionDependency = Annotated[Session, Depends(get_session)]
 
 @router.get("/health", response_model=HealthResponse, tags=["system"])
 def health_check() -> HealthResponse:
-    return HealthResponse(status="ok", service="practicelab-api")
+    return HealthResponse(status="ok", service="practicelab")
 
 
 @router.get("/exercises", response_model=ExerciseList, tags=["exercises"])
