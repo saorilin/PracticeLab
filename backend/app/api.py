@@ -28,7 +28,7 @@ from app.schemas import (
     PracticeSessionRead,
 )
 
-router = APIRouter()
+router = APIRouter( )
 SessionDependency = Annotated[Session, Depends(get_session)]
 
 
