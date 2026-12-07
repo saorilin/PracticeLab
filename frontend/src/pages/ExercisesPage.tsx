@@ -44,7 +44,7 @@ export function ExercisesPage() {
     <div className="page section-frame">
       <PageHeader
         eyebrow="Exercise library"
-        title="Find the smallest useful exercise"
+        title="Find the smalest useful exercise"
         description="Filter by movement problem, read the complete instructions, or add an exercise from your own practice."
         actions={
           <Link className="button button-primary" to="/exercises/new">
