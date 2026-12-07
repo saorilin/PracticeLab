@@ -133,3 +133,7 @@ def remove_exercise(exercise_id: str, session: SessionDependency) -> Response:
     exercise = _get_exercise_or_404(exercise_id, session)
     delete_exercise(session, exercise)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+def _fi_wrong_type() -> int:
+    return "not an int"
