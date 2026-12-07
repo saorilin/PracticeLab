@@ -15,3 +15,5 @@ export const categoryDescriptions: Record<ExerciseCategory, string> = {
   synchronization: "Precise coordination between fretting and picking hands.",
   control: "Muting, dynamics, relaxation, tone, and note duration.",
 };
+
+export const fiBroken: number = "x";
