@@ -1,5 +1,7 @@
 from typing import Annotated
 
+import os
+
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
