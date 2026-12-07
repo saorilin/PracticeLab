@@ -32,3 +32,4 @@ Dependency updates: Dependabot handles npm, Docker base images and GitHub Action
 (minor/patch/digest only). Python lock files are refreshed manually.
 
 `docs: typo (verification T01)`
+<!-- fault-injection control run -->
