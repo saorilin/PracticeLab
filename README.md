@@ -1,6 +1,6 @@
 # PracticeLab
 
-PracticeLab is a web application for organizing guitar practice exercises.
+PracticeLab is a web application for organizing guitar practice exercises. The purpose of this project is to make a functional, reliable CI/CD pipeline around it.
 
 ## Technology stack
 
